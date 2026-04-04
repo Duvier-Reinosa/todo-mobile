@@ -1,0 +1,7 @@
+{
+  "name": "todo-mobile",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

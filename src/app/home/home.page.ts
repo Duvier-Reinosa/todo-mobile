@@ -24,6 +24,8 @@ export class HomePage {
   readonly categories = this.todoService.categories;
   readonly tasks = this.todoService.tasks;
   readonly showTaskStats = this.featureFlagService.showTaskStats;
+  readonly isFirebaseEnabled = this.featureFlagService.isFirebaseEnabled;
+  readonly localFlagOverride = this.featureFlagService.localFlagOverride;
 
   readonly categoryMap = computed(
     () =>
@@ -78,6 +80,25 @@ export class HomePage {
     private readonly alertController: AlertController,
   ) {}
 
+  private blurActiveEditableElement(): void {
+    const active = document.activeElement as HTMLElement | null;
+    if (!active) {
+      return;
+    }
+
+    const tagName = active.tagName.toLowerCase();
+    const isEditable =
+      tagName === 'input' ||
+      tagName === 'textarea' ||
+      active.isContentEditable ||
+      tagName === 'ion-input' ||
+      tagName === 'ion-textarea';
+
+    if (isEditable && typeof active.blur === 'function') {
+      active.blur();
+    }
+  }
+
   addTask(): void {
     const categoryId =
       this.selectedCategoryForNewTask === 'none'
@@ -86,6 +107,7 @@ export class HomePage {
 
     this.todoService.addTask(this.newTaskTitle, categoryId);
     this.newTaskTitle = '';
+    this.blurActiveEditableElement();
   }
 
   toggleTask(taskId: string): void {
@@ -127,6 +149,8 @@ export class HomePage {
   }
 
   async createCategoryPrompt(): Promise<void> {
+    this.blurActiveEditableElement();
+
     const alert = await this.alertController.create({
       header: 'Nueva categoria',
       inputs: [
@@ -134,6 +158,11 @@ export class HomePage {
           name: 'name',
           type: 'text',
           placeholder: 'Ej: Trabajo',
+          attributes: {
+            autocapitalize: 'sentences',
+            autocorrect: 'off',
+            spellcheck: 'false',
+          },
         },
       ],
       buttons: [
@@ -155,6 +184,8 @@ export class HomePage {
   }
 
   async editCategoryPrompt(category: Category): Promise<void> {
+    this.blurActiveEditableElement();
+
     const alert = await this.alertController.create({
       header: 'Editar categoria',
       inputs: [
@@ -162,6 +193,11 @@ export class HomePage {
           name: 'name',
           type: 'text',
           value: category.name,
+          attributes: {
+            autocapitalize: 'sentences',
+            autocorrect: 'off',
+            spellcheck: 'false',
+          },
         },
       ],
       buttons: [
@@ -183,6 +219,8 @@ export class HomePage {
   }
 
   async deleteCategoryPrompt(category: Category): Promise<void> {
+    this.blurActiveEditableElement();
+
     const alert = await this.alertController.create({
       header: 'Eliminar categoria',
       message:
@@ -203,6 +241,14 @@ export class HomePage {
     });
 
     await alert.present();
+  }
+
+  refreshFeatureFlags(): void {
+    void this.featureFlagService.refreshFlags();
+  }
+
+  toggleFeatureFlag(): void {
+    this.featureFlagService.setLocalFlagOverride(!this.showTaskStats());
   }
 
 }

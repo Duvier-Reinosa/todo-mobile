@@ -5,17 +5,20 @@
   "homepage": "https://ionicframework.com/",
   "scripts": {
     "ng": "ng",
+    "dev": "ionic serve",
     "start": "ng serve",
     "ionic:serve": "ionic serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "cordova:prepare": "ionic cordova prepare",
-    "cordova:build:android": "ionic cordova build android",
-    "cordova:build:ios": "ionic cordova build ios",
-    "apk": "ionic cordova build android --release",
-    "ipa": "ionic cordova build ios --release"
+    "cordova:prepare": "npm run build && cordova prepare",
+    "cordova:prepare:ios": "npm run build && cordova prepare ios",
+    "cordova:prepare:android": "npm run build && cordova prepare android",
+    "cordova:build:android": "npm run cordova:prepare:android && cordova build android",
+    "cordova:build:ios": "npm run cordova:prepare:ios && cordova build ios",
+    "apk": "npm run cordova:prepare:android && cordova build android --release",
+    "ipa": "npm run cordova:prepare:ios && cordova build ios --release"
   },
   "private": true,
   "dependencies": {
@@ -27,15 +30,9 @@
     "@angular/platform-browser": "^20.0.0",
     "@angular/platform-browser-dynamic": "^20.0.0",
     "@angular/router": "^20.0.0",
-    "@capacitor/app": "8.1.0",
-    "@capacitor/core": "8.3.0",
-    "@capacitor/haptics": "8.0.2",
-    "@capacitor/keyboard": "8.0.2",
-    "@capacitor/status-bar": "8.0.2",
     "@ionic/angular": "^8.0.0",
     "cordova": "^13.0.0",
     "cordova-android": "^15.0.0",
-    "cordova-ios": "^8.0.1",
     "firebase": "^12.11.0",
     "ionicons": "^7.0.0",
     "rxjs": "~7.8.0",
@@ -52,11 +49,17 @@
     "@angular/cli": "^20.0.0",
     "@angular/compiler-cli": "^20.0.0",
     "@angular/language-service": "^20.0.0",
-    "@capacitor/cli": "8.3.0",
     "@ionic/angular-toolkit": "^12.0.0",
+    "@ionic/cordova-builders": "^12.3.0",
     "@types/jasmine": "~5.1.0",
     "@typescript-eslint/eslint-plugin": "^8.18.0",
     "@typescript-eslint/parser": "^8.18.0",
+    "cordova-ios": "github:apache/cordova-ios#master",
+    "cordova-plugin-device": "^3.0.0",
+    "cordova-plugin-ionic-keyboard": "^2.2.0",
+    "cordova-plugin-ionic-webview": "^5.0.1",
+    "cordova-plugin-splashscreen": "^6.0.2",
+    "cordova-plugin-statusbar": "^4.0.0",
     "eslint": "^9.16.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jsdoc": "^48.2.1",
@@ -70,5 +73,18 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.0"
   },
-  "description": "An Ionic project"
+  "description": "An Ionic project",
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-statusbar": {},
+      "cordova-plugin-splashscreen": {},
+      "cordova-plugin-device": {},
+      "cordova-plugin-ionic-keyboard": {},
+      "cordova-plugin-ionic-webview": {}
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  }
 }

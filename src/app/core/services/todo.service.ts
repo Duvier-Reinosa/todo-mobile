@@ -149,12 +149,22 @@ export class TodoService {
         tasks: this.tasksSignal(),
         categories: this.categoriesSignal(),
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.warn('[TodoService] Failed to persist state to localStorage.', error);
+      }
     }, 200);
   }
 
   private restoreFromStorage(): void {
-    const rawState = localStorage.getItem(STORAGE_KEY);
+    let rawState: string | null = null;
+    try {
+      rawState = localStorage.getItem(STORAGE_KEY);
+    } catch (error) {
+      console.warn('[TodoService] Failed to read persisted state from localStorage.', error);
+      return;
+    }
     if (!rawState) {
       return;
     }
@@ -172,7 +182,11 @@ export class TodoService {
           : [],
       );
     } catch {
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (error) {
+        console.warn('[TodoService] Failed to cleanup invalid persisted state.', error);
+      }
     }
   }
 

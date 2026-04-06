@@ -319,14 +319,14 @@ Conclusion tecnica:
 - Incluye este README con instrucciones de ejecucion, build y resumen de cambios.
 
 2. Evidencia de funcionalidades (capturas o video)
-- Video incluido en el repositorio: [demoApp.mov](demoApp.mov)
-- El video muestra flujo principal: CRUD de tareas, CRUD de categorias, filtrado y feature flag.
+- GIF incluido en el repositorio: [demovideo.gif](demovideo.gif)
+- El GIF muestra flujo principal: CRUD de tareas, CRUD de categorias, filtrado y feature flag.
 
 Vista embebida (cuando el visor de Markdown lo permite):
 
-<video src="demoApp.mov" controls muted playsinline width="720"></video>
+<img src="demovideo.gif" alt="Demostracion de la app" width="720" />
 
-Si no se visualiza embebido en tu plataforma, abrir directamente: [Ver demoApp.mov](demoApp.mov)
+Si no se visualiza embebido en tu plataforma, abrir directamente: [Ver demovideo.gif](demovideo.gif)
 
 3. Respuestas solicitadas
 
